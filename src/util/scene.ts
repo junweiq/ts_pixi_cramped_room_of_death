@@ -1,0 +1,55 @@
+import {Container} from "pixi.js";
+import {emptyAsyncFunc, emptyFunc} from "@/util/empty.ts";
+
+export function registerScene (ctx: Context, name: SceneName, scene: Scene) {
+  ctx.scenes.set(name, scene);
+}
+
+export async function switchScene (ctx: Context, name: SceneName) {
+  const newScene = ctx.scenes.get(name);
+
+  if (!newScene) {
+    console.error(`欲替換的場景(${name})未找到`);
+    return;
+  }
+
+  if (ctx.currentScene) {
+    // 退出當前場景
+    await ctx.currentScene.onExit(ctx);
+    ctx.app.stage.removeChild(ctx.currentScene.container);
+  }
+
+  // 進入新場景
+  ctx.currentScene = newScene;
+  ctx.app.stage.addChild(newScene.container);
+  await newScene.onEnter(ctx);
+  newScene.onResize(ctx)
+}
+
+export function createScene (config?: Partial<Scene>): Scene {
+  const loadStatus = {
+    enter: [-1, 0],
+  }
+  const container = config?.container || new Container()
+  const onExit = config?.onExit || (async () => {
+    console.log('離開選單場景');
+    container.removeChildren()
+  })
+  const onEnter = config?.onEnter || emptyAsyncFunc
+  const _onEnter = async function (this: Scene, ctx: Context) {
+    loadStatus.enter[1]++
+    await onEnter.bind(this)(ctx)
+    loadStatus.enter[0] = loadStatus.enter[1]
+  }
+
+  return {
+    container,
+    get isEnterLoaded() {
+      return loadStatus.enter[0] === loadStatus.enter[1]
+    },
+    update: config?.update || emptyFunc,
+    onEnter: _onEnter,
+    onExit,
+    onResize: config?.onResize || emptyFunc,
+  }
+}

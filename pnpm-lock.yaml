@@ -15,6 +15,9 @@ importers:
       '@eslint/js':
         specifier: ^9.21.0
         version: 9.37.0
+      '@wymjs/vite-auto-alias':
+        specifier: ^1.0.0
+        version: 1.0.0(jsonc-parser@3.3.1)(vite@6.3.6)
       eslint:
         specifier: ^9.21.0
         version: 9.37.0
@@ -24,6 +27,9 @@ importers:
       eslint-plugin-prettier:
         specifier: ^5.2.6
         version: 5.5.4(eslint-config-prettier@10.1.8(eslint@9.37.0))(eslint@9.37.0)(prettier@3.6.2)
+      jsonc-parser:
+        specifier: ^3.3.1
+        version: 3.3.1
       prettier:
         specifier: ^3.5.3
         version: 3.6.2
@@ -452,6 +458,12 @@ packages:
   '@webgpu/types@0.1.65':
     resolution: {integrity: sha512-cYrHab4d6wuVvDW5tdsfI6/o6vcLMDe6w2Citd1oS51Xxu2ycLCnVo4fqwujfKWijrZMInTJIKcXxteoy21nVA==}
 
+  '@wymjs/vite-auto-alias@1.0.0':
+    resolution: {integrity: sha512-gaH3f0DXy+E+zYjHMXkh0/M9vhJ+qvocO5ILbZj1A8dVlg2QQNujUZupVtssP7I5Emo18B+e08ayZDz1IJZ9bA==}
+    peerDependencies:
+      jsonc-parser: '>=3'
+      vite: '>=5'
+
   '@xmldom/xmldom@0.8.11':
     resolution: {integrity: sha512-cQzWCtO6C8TQiYl1ruKNn2U6Ao4o4WBBcbL61yJl84x+j5sOWWFU9X7DpND8XZG3daDppSsigMdfAIl2upQBRw==}
     engines: {node: '>=10.0.0'}
@@ -723,6 +735,9 @@ packages:
 
   json-stable-stringify-without-jsonify@1.0.1:
     resolution: {integrity: sha512-Bdboy+l7tA3OGW6FjyFHWkP5LuByj1Tk33Ljyq0axyzdk9//JSi2u3fP1QSmd1KNwq6VOKYGlAu87CisVir6Pw==}
+
+  jsonc-parser@3.3.1:
+    resolution: {integrity: sha512-HUgH65KyejrUFPvHFPbqOY0rsFip3Bo5wb4ngvdi1EpCYWUQDC5V+Y7mZws+DLkr4M//zQJoanu1SP+87Dv1oQ==}
 
   keyv@4.5.4:
     resolution: {integrity: sha512-oxVHkHR/EJf2CNXnWxRLW6mg7JyCCUcG0DtEGmL2ctUo1PNTin1PUil+r/+4r5MpVgC/fn1kjsx7mjSujKqIpw==}
@@ -1286,6 +1301,11 @@ snapshots:
 
   '@webgpu/types@0.1.65': {}
 
+  '@wymjs/vite-auto-alias@1.0.0(jsonc-parser@3.3.1)(vite@6.3.6)':
+    dependencies:
+      jsonc-parser: 3.3.1
+      vite: 6.3.6
+
   '@xmldom/xmldom@0.8.11': {}
 
   acorn-jsx@5.3.2(acorn@8.15.0):
@@ -1563,6 +1583,8 @@ snapshots:
   json-schema-traverse@0.4.1: {}
 
   json-stable-stringify-without-jsonify@1.0.1: {}
+
+  jsonc-parser@3.3.1: {}
 
   keyv@4.5.4:
     dependencies:
