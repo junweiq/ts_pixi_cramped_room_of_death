@@ -21,7 +21,7 @@ export function createBattleScene () {
       container.setSize(appWidth, appHeight)
       sceneContainer.addChild(container)
     },
-    onResize(ctx: Context) {
+    onResize(ctx: TContext) {
       if (!this.isEnterLoaded) return
       const {width: appWidth, height: appHeight} = ctx.app.renderer
       container.setSize(appWidth, appHeight)

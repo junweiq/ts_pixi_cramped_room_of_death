@@ -1,11 +1,11 @@
 import {Container} from "pixi.js";
 import {emptyAsyncFunc, emptyFunc} from "@/util/empty.ts";
 
-export function registerScene (ctx: Context, name: SceneName, scene: Scene) {
+export function registerScene (ctx: TContext, name: TSceneName, scene: TScene) {
   ctx.scenes.set(name, scene);
 }
 
-export async function switchScene (ctx: Context, name: SceneName) {
+export async function switchScene (ctx: TContext, name: TSceneName) {
   const newScene = ctx.scenes.get(name);
 
   if (!newScene) {
@@ -26,7 +26,7 @@ export async function switchScene (ctx: Context, name: SceneName) {
   newScene.onResize(ctx)
 }
 
-export function createScene (config?: Partial<Scene>): Scene {
+export function createScene (config?: Partial<TScene>): TScene {
   const loadTable = {
     // 當 [0] = [1] 表示加載完成
     enter: [-1, 0],
@@ -37,7 +37,7 @@ export function createScene (config?: Partial<Scene>): Scene {
     container.removeChildren()
   })
   const onEnter = config?.onEnter || emptyAsyncFunc
-  const _onEnter = async function (this: Scene, ctx: Context) {
+  const _onEnter = async function (this: TScene, ctx: TContext) {
     loadTable.enter[1]++
     await onEnter.bind(this)(ctx)
     loadTable.enter[0] = loadTable.enter[1]

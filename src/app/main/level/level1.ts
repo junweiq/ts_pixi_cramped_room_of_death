@@ -1,6 +1,6 @@
 import {DIRECTION_ENUM, ENTITY_STATE_ENUM, ENTITY_TYPE_ENUM, TILE_TYPE_ENUM} from "@/app/main/constant/enum.ts";
 
-const mapInfo = [
+const mapInfo: ITile[][] = [
   [
     {
       src: null,
@@ -431,7 +431,7 @@ const player: IEntity = {
   type: ENTITY_TYPE_ENUM.PLAYER,
 };
 
-const enemies: Array<IEntity> = [
+const enemies: IEntity[] = [
   {
     x: 7,
     y: 6,
@@ -441,9 +441,9 @@ const enemies: Array<IEntity> = [
   },
 ];
 
-const spikes: Array<ISpikes> = [];
+const spikes: ISpikes[] = [];
 
-const bursts: Array<IEntity> = [];
+const bursts: IEntity[] = [];
 
 const door: IEntity = {
   x: 7,

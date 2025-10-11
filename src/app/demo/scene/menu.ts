@@ -48,7 +48,7 @@ export function createMenuScene () {
         switchScene(ctx, "demo:game")
       });
     },
-    onResize(ctx: Context) {
+    onResize(ctx: TContext) {
       if (!this.isEnterLoaded) return
       const {width, height} = ctx.app.screen
       title.position.set(width / 2, height / 3);

@@ -61,7 +61,7 @@ export function createGameScene () {
       // 讓角色旋轉
       bunny.rotation += 0.05 * deltaTime;
     },
-    onResize(ctx: Context) {
+    onResize(ctx: TContext) {
       if (!this.isEnterLoaded) return
       const {width, height} = ctx.app.screen
       bunny.position.set(width / 2, height / 2);
