@@ -6,7 +6,7 @@ const COL_LEN = 2
 const BTN_WIDTH = 60
 const BTN_HEIGHT = 52
 
-export async function createController (sceneState: TSceneBattleState) {
+export async function createController (ctx: TContext, scene: TScene, sceneState: TSceneBattleState) {
   const container = new Container()
   const sheet = await Assets.load('/assets/ctrl/ctrl.json');
 
@@ -21,8 +21,8 @@ export async function createController (sceneState: TSceneBattleState) {
   }
 
   container.position.set(
-    sceneState.sceneWidth / 2 - container.width / 2,
-    sceneState.sceneHeight - container.height - 48,
+    scene.sceneWidth / 2 - container.width / 2,
+    scene.sceneHeight - container.height - 48,
   )
 
   return container

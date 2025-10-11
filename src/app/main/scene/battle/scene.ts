@@ -5,30 +5,27 @@ import {createController} from "@/app/main/scene/battle/element/controller.ts";
 import {createTileMap} from "@/app/main/scene/battle/element/tile-map.ts";
 import {createState} from "@/app/main/scene/battle/data.ts";
 
-export function createBattleScene () {
-  return createScene({
+export function createBattleScene (ctx: TContext) {
+  return createScene(ctx, {
     name: 'battle',
     async onEnter(this: TScene, ctx) {
-      const {width: appWidth, height: appHeight} = ctx.app.renderer
-      const sceneState = ctx.store.scene.battle = await createState({
-        sceneWidth: appWidth,
-        sceneHeight: appHeight,
-      })
+      const state = ctx.store.scene.battle = await createState()
+
       this.container.addChild(
-        createBgColor(sceneState),
-        createFooter(sceneState),
-        await createController(sceneState),
-        await createTileMap(sceneState),
+        createBgColor(ctx, this, state),
+        createFooter(ctx, this, state),
+        await createController(ctx, this, state),
+        await createTileMap(ctx, this, state),
       )
-      this.container.setSize(appWidth, appHeight)
+
+      this.container.setSize(this.sceneWidth, this.sceneHeight)
     },
     onResize(this: TScene, ctx) {
       if (!this.isEnterLoaded) return
 
-      const sceneState = ctx.store.scene.battle!
       const {width: appWidth, height: appHeight} = ctx.app.renderer
-      sceneState.sceneWidth = appWidth
-      sceneState.sceneHeight = appHeight
+      this.sceneWidth = appWidth
+      this.sceneHeight = appHeight
       this.container.setSize(appWidth, appHeight)
     },
   })

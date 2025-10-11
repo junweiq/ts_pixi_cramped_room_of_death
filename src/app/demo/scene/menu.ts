@@ -1,13 +1,12 @@
 import {Container, Graphics, Text} from "pixi.js";
 import {createScene, switchScene} from "@/util/scene.ts";
 
-export function createMenuScene () {
+export function createMenuScene (ctx: TContext) {
   let title!: Text
   let button!: Container
 
-  return createScene({
+  return createScene(ctx, {
     async onEnter(ctx) {
-      console.log('進入選單場景');
       const container = this.container!
 
       title = new Text({

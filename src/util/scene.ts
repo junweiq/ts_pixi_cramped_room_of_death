@@ -26,35 +26,37 @@ export async function switchScene (ctx: TContext, name: TSceneName) {
   newScene.onResize(ctx)
 }
 
-export function createScene (config?: Partial<TScene>): TScene {
+export function createScene (ctx: TContext, config?: Partial<TScene>): TScene {
   const loadTable = {
     // 當 [0] = [1] 表示加載完成
     enter: [-1, 0],
   }
   const container = config?.container || new Container()
   const onExit = config?.onExit || (async function (this: TScene, ctx) {
-    console.log('離開場景');
+    console.log(`離開場景${this.name}`);
     container.removeChildren()
 
     if (this.name) {
-      console.log('銷毀場景數據')
+      console.log(`銷毀場景${this.name}數據`)
       ctx.store.scene[this.name] = null
     }
   })
   const onEnter = config?.onEnter || emptyAsyncFunc
   const _onEnter = async function (this: TScene, ctx: TContext) {
-    console.log('加載場景中...');
+    console.log(`加載場景${this.name}中...`);
 
     loadTable.enter[1]++
     await onEnter.call(this, ctx)
     loadTable.enter[0] = loadTable.enter[1]
 
-    console.log('...場景已加載')
+    console.log(`...場景${this.name}已加載`)
   }
 
   return {
-    name: config?.name,
+    name: config?.name || '',
     container,
+    sceneWidth: ctx.app.renderer.width,
+    sceneHeight: ctx.app.renderer.height,
     get isEnterLoaded() {
       return loadTable.enter[0] === loadTable.enter[1]
     },

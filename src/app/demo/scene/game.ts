@@ -1,14 +1,12 @@
 import {Assets, Sprite, Text} from "pixi.js";
 import {createScene, switchScene} from "@/util/scene.ts";
 
-export function createGameScene () {
+export function createGameScene (ctx: TContext) {
   let bunny!: Sprite
   let score = 0
 
-  return createScene({
+  return createScene(ctx, {
     async onEnter(ctx) {
-      console.log('進入遊戲場景');
-
       score = 0
 
       const container = this.container!

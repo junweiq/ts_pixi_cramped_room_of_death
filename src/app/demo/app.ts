@@ -16,8 +16,8 @@ export async function bootstrap () {
   document.getElementById("pixi-container")!.appendChild(ctx.app.canvas);
 
   // 創建並註冊場景(包含初始化)
-  registerScene(ctx, 'demo:menu', createMenuScene())
-  registerScene(ctx, 'demo:game', createGameScene())
+  registerScene(ctx, 'demo:menu', createMenuScene(ctx))
+  registerScene(ctx, 'demo:game', createGameScene(ctx))
   await switchScene(ctx, 'demo:menu')
 
   // 添加 resize 監聽

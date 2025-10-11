@@ -13,6 +13,8 @@ type TScenes = Map<TSceneName, TScene>
 type TScene = {
   name?: keyof TSceneStore
   container: import('pixi.js').Container;
+  sceneWidth: number
+  sceneHeight: number
   isEnterLoaded: boolean;
   update(ctx: TContext, deltaTime: number): void;
   onEnter(ctx: TContext): Promise<void>;
@@ -42,8 +44,6 @@ type TSceneStore = {
 type TSceneMenuState = {}
 
 type TSceneBattleState = {
-  sceneWidth: number
-  sceneHeight: number
   current: number;
   levels: Record<string, () => Promise<{level: TLevel}>>
   loadedLevels: Record<number, TLevel>

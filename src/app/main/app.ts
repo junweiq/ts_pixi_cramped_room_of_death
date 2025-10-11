@@ -15,7 +15,7 @@ export async function bootstrap () {
   document.getElementById("pixi-container")!.appendChild(ctx.app.canvas);
   resizeHandler(ctx, APP_WIDTH, APP_HEIGHT);
 
-  registerScene(ctx, 'main:battle', createBattleScene())
+  registerScene(ctx, 'main:battle', createBattleScene(ctx))
   await switchScene(ctx, 'main:battle')
 
   window.addEventListener('resize', () => {
