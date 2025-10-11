@@ -10,7 +10,7 @@ type TSceneName =
   | 'main:battle'
 
 type TScene = {
-  container: import('pixi.js').Container
+  container: import('pixi.js').Container;
   isEnterLoaded: boolean;
   update(ctx: TContext, deltaTime: number): void;
   onEnter(ctx: TContext): Promise<void>;

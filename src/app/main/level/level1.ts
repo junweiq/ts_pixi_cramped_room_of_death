@@ -453,7 +453,7 @@ const door: IEntity = {
   type: ENTITY_TYPE_ENUM.DOOR,
 };
 
-export const level1: ILevel = {
+export const level: ILevel = {
   mapInfo,
   player,
   enemies,

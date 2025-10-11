@@ -39,7 +39,7 @@ export function createScene (config?: Partial<TScene>): TScene {
   const onEnter = config?.onEnter || emptyAsyncFunc
   const _onEnter = async function (this: TScene, ctx: TContext) {
     loadTable.enter[1]++
-    await onEnter.bind(this)(ctx)
+    await onEnter.call(this, ctx)
     loadTable.enter[0] = loadTable.enter[1]
   }
 
