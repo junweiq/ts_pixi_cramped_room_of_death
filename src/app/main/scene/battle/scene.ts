@@ -2,6 +2,7 @@ import {Container} from "pixi.js";
 import {createScene} from "@/util/scene.ts";
 import {createBgColor} from "@/app/main/scene/battle/element/bg-color.ts";
 import {createFooter} from "@/app/main/scene/battle/element/footer.ts";
+import {createController} from "@/app/main/scene/battle/element/controller.ts";
 
 export function createBattleScene () {
   let container!: Container
@@ -14,6 +15,7 @@ export function createBattleScene () {
         children: [
           createBgColor(appWidth, appHeight),
           createFooter(appWidth, appHeight),
+          await createController(appWidth, appHeight),
         ],
       })
       container.setSize(appWidth, appHeight)
