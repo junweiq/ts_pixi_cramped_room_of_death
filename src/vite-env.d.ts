@@ -4,6 +4,8 @@ type SceneName =
   // 遊戲名:場景名
   | 'demo:menu'
   | 'demo:game'
+  | 'main:menu'
+  | 'main:battle'
 
 type Scene = {
   container: import('pixi.js').Container

@@ -27,7 +27,8 @@ export async function switchScene (ctx: Context, name: SceneName) {
 }
 
 export function createScene (config?: Partial<Scene>): Scene {
-  const loadStatus = {
+  const loadTable = {
+    // 當 [0] = [1] 表示加載完成
     enter: [-1, 0],
   }
   const container = config?.container || new Container()
@@ -37,15 +38,15 @@ export function createScene (config?: Partial<Scene>): Scene {
   })
   const onEnter = config?.onEnter || emptyAsyncFunc
   const _onEnter = async function (this: Scene, ctx: Context) {
-    loadStatus.enter[1]++
+    loadTable.enter[1]++
     await onEnter.bind(this)(ctx)
-    loadStatus.enter[0] = loadStatus.enter[1]
+    loadTable.enter[0] = loadTable.enter[1]
   }
 
   return {
     container,
     get isEnterLoaded() {
-      return loadStatus.enter[0] === loadStatus.enter[1]
+      return loadTable.enter[0] === loadTable.enter[1]
     },
     update: config?.update || emptyFunc,
     onEnter: _onEnter,
