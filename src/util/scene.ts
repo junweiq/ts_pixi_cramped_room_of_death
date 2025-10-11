@@ -32,18 +32,28 @@ export function createScene (config?: Partial<TScene>): TScene {
     enter: [-1, 0],
   }
   const container = config?.container || new Container()
-  const onExit = config?.onExit || (async () => {
-    console.log('離開選單場景');
+  const onExit = config?.onExit || (async function (this: TScene, ctx) {
+    console.log('離開場景');
     container.removeChildren()
+
+    if (this.name) {
+      console.log('銷毀場景數據')
+      ctx.store.scene[this.name] = null
+    }
   })
   const onEnter = config?.onEnter || emptyAsyncFunc
   const _onEnter = async function (this: TScene, ctx: TContext) {
+    console.log('加載場景中...');
+
     loadTable.enter[1]++
     await onEnter.call(this, ctx)
     loadTable.enter[0] = loadTable.enter[1]
+
+    console.log('...場景已加載')
   }
 
   return {
+    name: config?.name,
     container,
     get isEnterLoaded() {
       return loadTable.enter[0] === loadTable.enter[1]

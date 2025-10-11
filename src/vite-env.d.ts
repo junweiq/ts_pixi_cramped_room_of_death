@@ -6,10 +6,10 @@ type TSceneName =
   | 'demo:menu'
   | 'demo:game'
   // 主遊戲(Cramped Room Of Death Demo)
-  | 'main:menu'
-  | 'main:battle'
+  | `main:${keyof TSceneStore}`
 
 type TScene = {
+  name?: keyof TSceneStore
   container: import('pixi.js').Container;
   isEnterLoaded: boolean;
   update(ctx: TContext, deltaTime: number): void;
@@ -24,7 +24,24 @@ type TContext = {
   app: import('pixi.js').Application;
   scenes: TScenes;
   currentScene: null | TScene;
+  store: TStore
 }
+
+type TStore = {
+  global: TGlobalState
+  scene: TSceneStore
+}
+
+type TGlobalState = {}
+
+type TSceneStore = {
+  menu?: TSceneMenuState | null
+  battle?: TSceneBattleState | null
+}
+
+type TSceneMenuState = {}
+
+type TSceneBattleState = {}
 
 type TEnumRecord = TRecordEnum<typeof import('@/app/main/constant/enum.ts')>
 
