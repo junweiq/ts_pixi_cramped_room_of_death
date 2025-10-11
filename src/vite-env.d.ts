@@ -8,6 +8,8 @@ type TSceneName =
   // 主遊戲(Cramped Room Of Death Demo)
   | `main:${keyof TSceneStore}`
 
+type TScenes = Map<TSceneName, TScene>
+
 type TScene = {
   name?: keyof TSceneStore
   container: import('pixi.js').Container;
@@ -17,8 +19,6 @@ type TScene = {
   onExit(ctx: TContext): Promise<void>;
   onResize(ctx: TContext): void;
 }
-
-type TScenes = Map<TSceneName, TScene>
 
 type TContext = {
   app: import('pixi.js').Application;
@@ -41,7 +41,14 @@ type TSceneStore = {
 
 type TSceneMenuState = {}
 
-type TSceneBattleState = {}
+type TSceneBattleState = {
+  sceneWidth: number
+  sceneHeight: number
+  current: number;
+  levels: Record<string, () => Promise<{level: TLevel}>>
+  loadedLevels: Record<number, TLevel>
+  level: TLevel;
+}
 
 type TEnumRecord = TRecordEnum<typeof import('@/app/main/constant/enum.ts')>
 
@@ -50,16 +57,16 @@ interface ITile {
   type: TEnumRecord['TileType'] | null;
 }
 
-interface ILevel {
+type TLevel = {
   mapInfo: ITile[][];
-  player: IEntity;
-  enemies: IEntity[];
-  spikes: ISpikes[];
-  bursts: IEntity[];
-  door: IEntity;
+  player: TEntity;
+  enemies: TEntity[];
+  spikes: TSpikes[];
+  bursts: TEntity[];
+  door: TEntity;
 }
 
-interface IEntity {
+type TEntity = {
   x: number;
   y: number;
   direction: TEnumRecord['Direction'];
@@ -67,7 +74,7 @@ interface IEntity {
   type: TEnumRecord['EntityType'];
 }
 
-interface ISpikes {
+type TSpikes = {
   x: number;
   y: number;
   type: TEnumRecord['EntityType'];

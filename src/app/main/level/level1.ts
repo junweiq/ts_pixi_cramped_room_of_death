@@ -423,7 +423,7 @@ const mapInfo: ITile[][] = [
   ],
 ];
 
-const player: IEntity = {
+const player: TEntity = {
   x: 2,
   y: 8,
   direction: DIRECTION_ENUM.TOP,
@@ -431,7 +431,7 @@ const player: IEntity = {
   type: ENTITY_TYPE_ENUM.PLAYER,
 };
 
-const enemies: IEntity[] = [
+const enemies: TEntity[] = [
   {
     x: 7,
     y: 6,
@@ -441,11 +441,11 @@ const enemies: IEntity[] = [
   },
 ];
 
-const spikes: ISpikes[] = [];
+const spikes: TSpikes[] = [];
 
-const bursts: IEntity[] = [];
+const bursts: TEntity[] = [];
 
-const door: IEntity = {
+const door: TEntity = {
   x: 7,
   y: 8,
   direction: DIRECTION_ENUM.BOTTOM,
@@ -453,7 +453,7 @@ const door: IEntity = {
   type: ENTITY_TYPE_ENUM.DOOR,
 };
 
-export const level: ILevel = {
+export const level: TLevel = {
   mapInfo,
   player,
   enemies,

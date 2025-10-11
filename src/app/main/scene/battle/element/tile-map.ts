@@ -3,11 +3,11 @@ import {Assets, Container, Sprite} from "pixi.js";
 const TILE_WIDTH = 32
 const TILE_HEIGHT = 32
 
-export async function createTileMap (level: ILevel, sceneWidth: number, sceneHeight: number) {
+export async function createTileMap (sceneState: TSceneBattleState) {
   const tileMap = new Container()
   const sheet = await Assets.load('/assets/bg/tile.json');
 
-  level.mapInfo.forEach((e, i) => {
+  sceneState.level.mapInfo.forEach((e, i) => {
     e.forEach((f, j) => {
       if (f.src == null || f.type == null) return
 
@@ -18,7 +18,7 @@ export async function createTileMap (level: ILevel, sceneWidth: number, sceneHei
     })
   })
 
-  tileMap.position.set((sceneWidth - tileMap.width) / 2, (sceneHeight - 140 - tileMap.height) / 2)
+  tileMap.position.set((sceneState.sceneWidth - tileMap.width) / 2, (sceneState.sceneHeight - 140 - tileMap.height) / 2)
 
   return tileMap
 }

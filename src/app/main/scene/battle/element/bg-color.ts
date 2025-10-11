@@ -1,8 +1,8 @@
 import {Graphics} from "pixi.js";
 import {colors} from "@/app/main/constant/color.ts";
 
-export function createBgColor (sceneWidth: number, sceneHeight: number) {
+export function createBgColor (sceneState: TSceneBattleState) {
   return new Graphics()
-    .rect(0, 0, sceneWidth, sceneHeight)
+    .rect(0, 0, sceneState.sceneWidth, sceneState.sceneHeight)
     .fill(colors.common.mainBg)
 }

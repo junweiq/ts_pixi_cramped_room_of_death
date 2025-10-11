@@ -1,7 +1,7 @@
 import {Text} from "pixi.js";
 import {colors} from "@/app/main/constant/color.ts";
 
-export function createFooter (sceneWidth: number, sceneHeight: number) {
+export function createFooter (sceneState: TSceneBattleState) {
   return new Text({
     text: 'Cramped Room Of Death Demo',
     style: {
@@ -11,8 +11,8 @@ export function createFooter (sceneWidth: number, sceneHeight: number) {
       fontFamily: 'Arial',
     },
     position: {
-      x: sceneWidth / 2,
-      y: sceneHeight - 16,
+      x: sceneState.sceneWidth / 2,
+      y: sceneState.sceneHeight - 16,
     },
     // 原點在父元素的哪個位置上
     anchor: {
