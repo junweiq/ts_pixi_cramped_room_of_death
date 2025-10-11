@@ -3,6 +3,8 @@ import {createScene} from "@/util/scene.ts";
 import {createBgColor} from "@/app/main/scene/battle/element/bg-color.ts";
 import {createFooter} from "@/app/main/scene/battle/element/footer.ts";
 import {createController} from "@/app/main/scene/battle/element/controller.ts";
+import {createTileMap} from "@/app/main/scene/battle/element/tile-map.ts";
+import {level1} from "@/app/main/level/level1.ts";
 
 export function createBattleScene () {
   let container!: Container
@@ -16,6 +18,7 @@ export function createBattleScene () {
           createBgColor(appWidth, appHeight),
           createFooter(appWidth, appHeight),
           await createController(appWidth, appHeight),
+          await createTileMap(level1, appWidth, appHeight),
         ],
       })
       container.setSize(appWidth, appHeight)
