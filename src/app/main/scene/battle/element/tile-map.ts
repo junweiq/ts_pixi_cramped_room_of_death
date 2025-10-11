@@ -11,7 +11,12 @@ export async function createTileMap (ctx: TContext, scene: TScene, sceneState: T
     e.forEach((f, j) => {
       if (f.src == null || f.type == null) return
 
-      const tile = new Sprite(sheet.textures[`bg (${f.src}).png`])
+      let number = f.src
+      if (i % 2 === 0 && j % 2 === 0 && (number === 1 || number === 5 || number === 9)) {
+        number += randomByRange(0, 4)
+      }
+
+      const tile = new Sprite(sheet.textures[`bg (${number}).png`])
       tile.setSize(TILE_WIDTH, TILE_HEIGHT)
       tile.position.set(i * TILE_WIDTH, j * TILE_HEIGHT)
       tileMap.addChild(tile)
@@ -21,4 +26,8 @@ export async function createTileMap (ctx: TContext, scene: TScene, sceneState: T
   tileMap.position.set((scene.sceneWidth - tileMap.width) / 2, (scene.sceneHeight - 140 - tileMap.height) / 2)
 
   return tileMap
+}
+
+function randomByRange (start: number, end: number) {
+  return Math.floor(Math.random() * (end - start) + start)
 }
