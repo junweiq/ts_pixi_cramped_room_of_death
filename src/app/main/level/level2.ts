@@ -1,6 +1,6 @@
 import {DIRECTION_ENUM, ENTITY_STATE_ENUM, ENTITY_TYPE_ENUM, TILE_TYPE_ENUM} from "@/app/main/constant/enum.ts";
 
-const mapInfo: ITile[][] = [
+const mapInfo: TTile[][] = [
   [
     {
       src: 16,
